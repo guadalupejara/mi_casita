@@ -1,6 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 
+
 const DrawerShell = dynamic(
   () => import("../components/drawer/drawerShell"),
   { ssr: false }
