@@ -4,180 +4,194 @@ import FormToggle from "../../common/toggle";
 import SubmitButton from "../../common/submitButton";
 import ColorPicker from "../../common/colorPicker";
 import PinInput from "../../common/pinInput";
+import { displaySettingsSchema } from "../../../Schema/validationSchema";
 
-const DisplaySettingsForm = () =>{
-    return(<>
-              <DarkTransparentCard>
-            <div className="p-3 text-white">
-              <h1 className="text-xl font-bold mb-4 border-b border-white/20 pb-2">Display Settings</h1>
-              <Formik
-                initialValues={{
-                  displayName: "",
-                  mode: "standard",
-                  background: {
-                                type: "color",
-                                value: "#b3877a"
-                                },
-                  orientation: "portrait",
-                  isActive: false,
-                  sleepTimer: "",
-                  hasPinLock: false,
-                  pinCode: "",
-                }}
-                onSubmit={(values) => {
-                  console.log(values);
-                }}
-              >
-                {({ values, setFieldValue }) => (
-                  <Form>
-                    {/* Identity */}
-                    <div className="border-b border-white/20 pb-3 mb-4">
-                      <div className="text-sm font-semibold mb-2">Identity</div>
-                      <div>
-                        <label htmlFor="displayName" className="block mb-1 text-sm">Display Name</label>
-                        <Field name="displayName" id="displayName" className="w-full p-1.5 rounded bg-white/90 text-black text-sm" />
-                        <ErrorMessage name="displayName" component="div" className="text-red-400 text-xs" />
-                      </div>
-                    </div>
+const DisplaySettingsForm = () => {
+  return (
+    <>
+      <DarkTransparentCard>
+        <div className="p-3 text-white">
+          <h1 className="text-xl font-bold mb-4 border-b border-white/20 pb-2">Display Settings</h1>
+          <Formik
+            validationSchema={displaySettingsSchema}
+            initialValues={{
+              name: "",
+              mode: "standard",
+              background: {
+                type: "color",
+                value: "#b3877a"
+              },
+              orientation: "portrait",
+              isActive: false,
+              sleepTimer: null,
+              pinLockEnabled: false,
+              pinCode: null,
+              widgets: [],
+              autoRefreshInterval: null,
+            }}
+            onSubmit={(values) => {
+              const displayData = {
+                ...values,
+                createdAt: null,
+                updatedAt: null,
+              }
+              console.log(displayData);
+            }}
+          >
+            {({ values, setFieldValue }) => (
+              <Form>
 
-                    {/* Mode */}
-                    <div className="border-b border-white/20 pb-3 mb-4">
-                      <div className="text-sm font-semibold mb-2">Mode</div>
-                      <div className="flex rounded overflow-hidden border border-zinc-600">
-                        {["standard", "guest", "kid"].map((m) => (
-                          <button
-                            key={m}
-                            type="button"
-                            onClick={() => setFieldValue("mode", m)}
-                            className={`flex-1 px-3 py-1.5 text-xs capitalize transition-colors ${
-                              values.mode === m
-                                ? "bg-zinc-700 text-white"
-                                : "bg-transparent text-zinc-400"
-                            }`}
-                          >
-                            {m === "kid" ? "Lil Ones" : m.charAt(0).toUpperCase() + m.slice(1)}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                {/* Identity */}
+                <div className="border-b border-white/20 pb-3 mb-4">
+                  <div className="text-sm font-semibold mb-2">Identity</div>
+                  <div>
+                    <label htmlFor="name" className="block mb-1 text-sm">Display Name</label>
+                    <Field name="name" id="name" className="w-full p-1.5 rounded bg-white/90 text-black text-sm" />
+                    <ErrorMessage name="name" component="div" className="text-red-400 text-xs" />
+                  </div>
+                </div>
 
-                    {/* Appearance */}
-                    <div className="border-b border-white/20 pb-3 mb-4">
-                      <div className="text-sm font-semibold mb-2">Appearance</div>
-                   <div className="mb-3">
+                {/* Mode */}
+                <div className="border-b border-white/20 pb-3 mb-4">
+                  <div className="text-sm font-semibold mb-2">Mode</div>
+                  <div className="flex rounded overflow-hidden border border-zinc-600">
+                    {["standard", "guest", "kid"].map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setFieldValue("mode", m)}
+                        className={`flex-1 px-3 py-1.5 text-xs capitalize transition-colors ${
+                          values.mode === m
+                            ? "bg-zinc-700 text-white"
+                            : "bg-transparent text-zinc-400"
+                        }`}
+                      >
+                        {m === "kid" ? "Lil Ones" : m.charAt(0).toUpperCase() + m.slice(1)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Appearance */}
+                <div className="border-b border-white/20 pb-3 mb-4">
+                  <div className="text-sm font-semibold mb-2">Appearance</div>
+                  <div className="mb-3">
                     <label className="block mb-1 text-sm">Background</label>
                     <div className="flex rounded overflow-hidden border border-zinc-600 mb-2">
-                        {["color", "image"].map((type) => (
+                      {["color", "image"].map((type) => (
                         <button
-                            key={type}
-                            type="button"
-                            onClick={() => setFieldValue("background.type", type)}
-                            className={`flex-1 px-3 py-1.5 text-xs capitalize transition-colors ${
+                          key={type}
+                          type="button"
+                          onClick={() => setFieldValue("background.type", type)}
+                          className={`flex-1 px-3 py-1.5 text-xs capitalize transition-colors ${
                             values.background.type === type
-                                ? "bg-zinc-700 text-white"
-                                : "bg-transparent text-zinc-400"
-                            }`}
+                              ? "bg-zinc-700 text-white"
+                              : "bg-transparent text-zinc-400"
+                          }`}
                         >
-                            {type === "color" ? "Color" : "Image URL"}
+                          {type === "color" ? "Color" : "Image URL"}
                         </button>
-                        ))}
+                      ))}
                     </div>
                     {values.background.type === "color" ? (
-                        <ColorPicker
+                      <ColorPicker
                         value={values.background.value}
                         onChange={(val) => setFieldValue("background.value", val)}
-                        />
+                      />
                     ) : (
-                        <input
+                      <input
                         placeholder="Paste image URL..."
                         value={values.background.value}
                         onChange={(e) => setFieldValue("background.value", e.target.value)}
                         className="w-full p-1.5 rounded bg-white/90 text-black text-sm"
-                        />
+                      />
                     )}
+                  </div>
+                  <div>
+                    <label className="block mb-1 text-sm">Orientation</label>
+                    <div className="flex rounded overflow-hidden border border-zinc-600">
+                      {["portrait", "landscape"].map((o) => (
+                        <button
+                          key={o}
+                          type="button"
+                          onClick={() => setFieldValue("orientation", o)}
+                          className={`flex-1 px-3 py-1.5 text-xs capitalize transition-colors ${
+                            values.orientation === o
+                              ? "bg-zinc-700 text-white"
+                              : "bg-transparent text-zinc-400"
+                          }`}
+                        >
+                          {o.charAt(0).toUpperCase() + o.slice(1)}
+                        </button>
+                      ))}
                     </div>
-                      <div>
-                        <label className="block mb-1 text-sm">Orientation</label> 
-                        <div className="flex rounded overflow-hidden border border-zinc-600">
-                          {["portrait", "landscape"].map((o) => (
-                            <button
-                              key={o}
-                              type="button"
-                              onClick={() => setFieldValue("orientation", o)}
-                              className={`flex-1 px-3 py-1.5 text-xs capitalize transition-colors ${
-                                values.orientation === o
-                                  ? "bg-zinc-700 text-white"
-                                  : "bg-transparent text-zinc-400"
-                              }`}
-                            >
-                              {o.charAt(0).toUpperCase() + o.slice(1)}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                  </div>
+                </div>
 
-                    {/* Behaviour */}
-                    <div className="border-b border-white/20 pb-3 mb-4">
-                      <div className="text-sm font-semibold mb-3">Behaviour</div>
-                      <div className="mb-3">
-                        <Field name="isActive">
-                          {({ field, form }: any) => (
-                            <FormToggle
-                              label="Is active"
-                              checked={field.value}
-                              onChange={(val) => form.setFieldValue("isActive", val)}
-                            />
-                          )}
-                        </Field>
-                      </div>
-                      <div>
-                        <label htmlFor="sleepTimer" className="block mb-1 text-sm">Sleep Timer (mins)</label>
-                        <Field
-                          name="sleepTimer"
-                          id="sleepTimer"
-                          type="number"
-                          min="0"
-                          className="w-full p-1.5 rounded bg-white/90 text-black text-sm"
+                {/* Behaviour */}
+                <div className="border-b border-white/20 pb-3 mb-4">
+                  <div className="text-sm font-semibold mb-3">Behaviour</div>
+                  <div className="mb-3">
+                    <Field name="isActive">
+                      {({ field, form }: any) => (
+                        <FormToggle
+                          label="Is active"
+                          checked={field.value}
+                          onChange={(val) => form.setFieldValue("isActive", val)}
                         />
-                        <ErrorMessage name="sleepTimer" component="div" className="text-red-400 text-xs" />
-                      </div>
-                    </div>
+                      )}
+                    </Field>
+                  </div>
+                  <div>
+                    <label htmlFor="sleepTimer" className="block mb-1 text-sm">Sleep Timer (mins)</label>
+                    <Field
+                      name="sleepTimer"
+                      id="sleepTimer"
+                      type="number"
+                      min="0"
+                      className="w-full p-1.5 rounded bg-white/90 text-black text-sm"
+                    />
+                    <ErrorMessage name="sleepTimer" component="div" className="text-red-400 text-xs" />
+                  </div>
+                </div>
 
-                   {/* PIN Lock */}
-                    <div className="border-b border-white/20 pb-3 mb-4">
-                      <div className="text-sm font-semibold mb-3">PIN Lock</div>
-                      <div className="mb-3">
-                        <Field name="hasPinLock">
-                          {({ field, form }: any) => (
-                            <FormToggle
-                              label="Enable PIN lock"
-                              checked={field.value}
-                              onChange={(val) => form.setFieldValue("hasPinLock", val)}
-                            />
-                          )}
-                        </Field>
-                      </div>
-                    {values.hasPinLock && (
-                      <div className="flex flex-col gap-2">
-                        <label className="text-sm">PIN Code</label>
-                        <PinInput
-                          value={values.pinCode}
-                          onChange={(val) => setFieldValue("pinCode", val)}
+                {/* PIN Lock */}
+                <div className="border-b border-white/20 pb-3 mb-4">
+                  <div className="text-sm font-semibold mb-3">PIN Lock</div>
+                  <div className="mb-3">
+                    <Field name="pinLockEnabled">
+                      {({ field, form }: any) => (
+                        <FormToggle
+                          label="Enable PIN lock"
+                          checked={field.value}
+                          onChange={(val) => form.setFieldValue("pinLockEnabled", val)}
                         />
-                      </div>
-                    )}
+                      )}
+                    </Field>
+                  </div>
+                  {values.pinLockEnabled && (
+                    <div className="flex flex-col gap-2">
+                      <label className="text-sm">PIN Code</label>
+                      <PinInput
+                        value={values.pinCode ?? ""}
+                        onChange={(val) => setFieldValue("pinCode", val)}
+                      />
                     </div>
-                    {/* Submit */}
-                    <div className="justify-self-center">
-                    <SubmitButton label="Submit" />
-                    </div>
-                  </Form>
-                )}
-              </Formik>
-            </div>
-          </DarkTransparentCard>
-    </>)
+                  )}
+                </div>
+
+                {/* Submit */}
+                <div className="flex justify-center">
+                  <SubmitButton label="Save Settings" />
+                </div>
+
+              </Form>
+            )}
+          </Formik>
+        </div>
+      </DarkTransparentCard>
+    </>
+  )
 }
 
-export default DisplaySettingsForm
+export default DisplaySettingsForm;

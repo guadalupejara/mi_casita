@@ -52,3 +52,54 @@ export const settingsValidationSchema = yup.object({
     return true;
   }
 );
+
+export const displaySettingsSchema = yup.object().shape({
+  name: yup
+    .string()
+    .required('Display name is required')
+    .min(2, 'Name must be at least 2 characters')
+    .max(50, 'Name must be under 50 characters'),
+
+  mode: yup
+    .string()
+    .oneOf(['standard', 'guest', 'kid'], 'Invalid mode')
+    .required('Mode is required'),
+
+  background: yup.object().shape({
+    type: yup
+      .string()
+      .oneOf(['color', 'image'], 'Invalid background type')
+      .required(),
+    value: yup
+      .string()
+      .required('Background value is required'),
+  }),
+
+  orientation: yup
+    .string()
+    .oneOf(['portrait', 'landscape'], 'Invalid orientation')
+    .required('Orientation is required'),
+
+  isActive: yup.boolean().required(),
+
+  sleepTimer: yup
+    .number()
+    .min(1, 'Must be at least 1 minute')
+    .nullable(),
+
+  pinLockEnabled: yup.boolean().required(),
+
+  pinCode: yup
+    .string()
+    .nullable()
+    .when('pinLockEnabled', {
+      is: true,
+      then: (schema) => schema
+        .required('PIN is required when PIN lock is enabled')
+        .length(4, 'PIN must be exactly 4 digits')
+        .matches(/^\d{4}$/, 'PIN must be 4 numbers'),
+    }),
+
+  widgets: yup.array(),
+  autoRefreshInterval: yup.mixed().nullable(),
+});
