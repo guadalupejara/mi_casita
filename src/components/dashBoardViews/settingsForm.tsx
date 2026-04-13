@@ -3,6 +3,7 @@ import { Form, Field, ErrorMessage, FormikProps } from 'formik';
 import { SettingsFormValues } from '../../Types/types';
 import DarkTransparentCard from '../common/darkTransparentCard';
 import ConfirmModal from '../common/confirmModal';
+import SubmitButton from '../common/submitButton';
 import {useState} from 'react'
 
 interface Props {
@@ -84,12 +85,7 @@ const settingsForm: React.FC<Props> = ({ formik, onDeactivate }) => {
         title="Confirm Deactivation"
         message="Are you sure you want to deactivate your account? This action cannot be undone."
       />
-            <button
-              type="submit"
-              className="bg-black text-white px-6 py-2 rounded hover:bg-zinc-800 transition"
-            >
-              Update
-            </button>
+       <SubmitButton label="Update" />
           </div>
         </Form>
       </div>

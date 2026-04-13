@@ -5,12 +5,12 @@ import { Drawer, Button } from "flowbite-react";
 import { PanelRightOpen, PanelRightClose } from 'lucide-react';
 import { Form, Field, ErrorMessage, Formik } from "formik";
 import DarkTransparentCard from "../common/darkTransparentCard";
-import { FormToggle } from "../common/toggle";
-import { Eye, EyeOff } from "lucide-react";
+import FormToggle from "../common/toggle";
+import SubmitButton from "../common/submitButton";
+import PinInput from "../common/pinInput";
 
 function DrawerShell() {
   const [open, setOpen] = useState(true);
-  const [showPin, setShowPin] = useState(false);
 
   return (
     <>
@@ -27,7 +27,7 @@ function DrawerShell() {
         <span className="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2
                          scale-0 group-hover:scale-100 transition-transform
                          bg-black text-white text-xs px-2 py-1 rounded shadow">
-          Settings
+          Display Settings
         </span>
       </div>
 
@@ -168,59 +168,33 @@ function DrawerShell() {
                     </div>
 
                    {/* PIN Lock */}
-<div className="border-b border-white/20 pb-3 mb-4">
-  <div className="text-sm font-semibold mb-3">PIN Lock</div>
-  <div className="mb-3">
-    <Field name="hasPinLock">
-      {({ field, form }: any) => (
-        <FormToggle
-          label="Enable PIN lock"
-          checked={field.value}
-          onChange={(val) => form.setFieldValue("hasPinLock", val)}
-        />
-      )}
-    </Field>
-  </div>
-  {values.hasPinLock && (
-    <div>
-      <div className="flex items-center justify-between mb-1">
-        <label className="text-sm">PIN Code</label>
-        <button
-          type="button"
-          onClick={() => setShowPin((prev) => !prev)}
-          className="text-zinc-400 hover:text-white transition-colors"
-        >
-          {showPin ? <EyeOff size={14} /> : <Eye size={14} />}
-        </button>
-      </div>
-      <div className="flex gap-2">
-        {[0, 1, 2, 3].map((i) => (
-          <input
-            key={i}
-            type={showPin ? "text" : "password"}
-            maxLength={1}
-            inputMode="numeric"
-            className="w-full p-1.5 rounded bg-white/90 text-black text-sm text-center"
-            value={values.pinCode[i] || ""}
-            onChange={(e) => {
-              const digits = values.pinCode.split("");
-              digits[i] = e.target.value.replace(/\D/, "");
-              setFieldValue("pinCode", digits.join(""));
-            }}
-          />
-        ))}
-      </div>
-    </div>
-  )}
-</div>
-                    {/* Reset */}
-                    <button
-                      type="submit"
-                     className="bg-black text-white px-6 py-2 rounded hover:bg-zinc-800 transition"
-                    >
-                      Reset to default
-                    </button>
-
+                    <div className="border-b border-white/20 pb-3 mb-4">
+                      <div className="text-sm font-semibold mb-3">PIN Lock</div>
+                      <div className="mb-3">
+                        <Field name="hasPinLock">
+                          {({ field, form }: any) => (
+                            <FormToggle
+                              label="Enable PIN lock"
+                              checked={field.value}
+                              onChange={(val) => form.setFieldValue("hasPinLock", val)}
+                            />
+                          )}
+                        </Field>
+                      </div>
+                    {values.hasPinLock && (
+                      <div className="flex flex-col gap-2">
+                        <label className="text-sm">PIN Code</label>
+                        <PinInput
+                          value={values.pinCode}
+                          onChange={(val) => setFieldValue("pinCode", val)}
+                        />
+                      </div>
+                    )}
+                    </div>
+                    {/* Submit */}
+                    <div className="justify-self-center">
+                    <SubmitButton label="Submit" />
+                    </div>
                   </Form>
                 )}
               </Formik>
