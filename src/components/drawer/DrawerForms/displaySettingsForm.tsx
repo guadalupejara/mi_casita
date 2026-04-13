@@ -14,7 +14,10 @@ const DisplaySettingsForm = () =>{
                 initialValues={{
                   displayName: "",
                   mode: "standard",
-                  backgroundColor: "#3B82F6",
+                  background: {
+                                type: "color",
+                                value: "#b3877a"
+                                },
                   orientation: "portrait",
                   isActive: false,
                   sleepTimer: "",
@@ -61,13 +64,38 @@ const DisplaySettingsForm = () =>{
                     {/* Appearance */}
                     <div className="border-b border-white/20 pb-3 mb-4">
                       <div className="text-sm font-semibold mb-2">Appearance</div>
-                      <div className="mb-3">
-                        <label htmlFor="backgroundColor" className="block mb-1 text-sm">Background Color</label>
+                   <div className="mb-3">
+                    <label className="block mb-1 text-sm">Background</label>
+                    <div className="flex rounded overflow-hidden border border-zinc-600 mb-2">
+                        {["color", "image"].map((type) => (
+                        <button
+                            key={type}
+                            type="button"
+                            onClick={() => setFieldValue("background.type", type)}
+                            className={`flex-1 px-3 py-1.5 text-xs capitalize transition-colors ${
+                            values.background.type === type
+                                ? "bg-zinc-700 text-white"
+                                : "bg-transparent text-zinc-400"
+                            }`}
+                        >
+                            {type === "color" ? "Color" : "Image URL"}
+                        </button>
+                        ))}
+                    </div>
+                    {values.background.type === "color" ? (
                         <ColorPicker
-                          value={values.backgroundColor}
-                          onChange={(val) => setFieldValue("backgroundColor", val)}
+                        value={values.background.value}
+                        onChange={(val) => setFieldValue("background.value", val)}
                         />
-                      </div>
+                    ) : (
+                        <input
+                        placeholder="Paste image URL..."
+                        value={values.background.value}
+                        onChange={(e) => setFieldValue("background.value", e.target.value)}
+                        className="w-full p-1.5 rounded bg-white/90 text-black text-sm"
+                        />
+                    )}
+                    </div>
                       <div>
                         <label className="block mb-1 text-sm">Orientation</label> 
                         <div className="flex rounded overflow-hidden border border-zinc-600">
