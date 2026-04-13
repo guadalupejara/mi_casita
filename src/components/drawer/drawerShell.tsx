@@ -7,6 +7,7 @@ import { Form, Field, ErrorMessage, Formik } from "formik";
 import DarkTransparentCard from "../common/darkTransparentCard";
 import FormToggle from "../common/toggle";
 import SubmitButton from "../common/submitButton";
+import ColorPicker from "../common/colorPicker";
 import PinInput from "../common/pinInput";
 
 function DrawerShell() {
@@ -69,7 +70,6 @@ function DrawerShell() {
               >
                 {({ values, setFieldValue }) => (
                   <Form>
-
                     {/* Identity */}
                     <div className="border-b border-white/20 pb-3 mb-4">
                       <div className="text-sm font-semibold mb-2">Identity</div>
@@ -106,21 +106,13 @@ function DrawerShell() {
                       <div className="text-sm font-semibold mb-2">Appearance</div>
                       <div className="mb-3">
                         <label htmlFor="backgroundColor" className="block mb-1 text-sm">Background Color</label>
-                        <div className="flex items-center gap-2">
-                          <div
-                            className="w-7 h-7 rounded border border-white/20 shrink-0"
-                            style={{ backgroundColor: values.backgroundColor }}
-                          />
-                          <Field
-                            name="backgroundColor"
-                            id="backgroundColor"
-                            className="flex-1 p-1.5 rounded bg-white/90 text-black text-sm"
-                          />
-                        </div>
-                        <ErrorMessage name="backgroundColor" component="div" className="text-red-400 text-xs" />
+                        <ColorPicker
+                          value={values.backgroundColor}
+                          onChange={(val) => setFieldValue("backgroundColor", val)}
+                        />
                       </div>
                       <div>
-                        <label className="block mb-1 text-sm">Orientation</label>
+                        <label className="block mb-1 text-sm">Orientation</label> 
                         <div className="flex rounded overflow-hidden border border-zinc-600">
                           {["portrait", "landscape"].map((o) => (
                             <button
