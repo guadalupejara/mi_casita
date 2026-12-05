@@ -84,8 +84,9 @@ export const displaySettingsSchema = yup.object().shape({
 
   sleepTimer: yup
     .number()
-    .min(1, 'Must be at least 1 minute')
-    .nullable(),
+    .min(0)
+    .nullable()
+    .notRequired(),
 
   pinLockEnabled: yup.boolean().required(),
 
@@ -102,4 +103,17 @@ export const displaySettingsSchema = yup.object().shape({
 
   widgets: yup.array(),
   autoRefreshInterval: yup.mixed().nullable(),
+
+  // --- added for the window canvas ---
+  grid: yup.object().shape({
+    columns: yup.number().integer('Whole numbers only').min(2, 'Min 2').max(24, 'Max 24').required('Required'),
+    rows: yup.number().integer('Whole numbers only').min(2, 'Min 2').max(24, 'Max 24').required('Required'),
+    gap: yup.number().min(0, 'Min 0').max(32, 'Max 32').required('Required'),
+    snap: yup.boolean().required(),
+    showLines: yup.boolean().required(),
+  }),
+  locked: yup.boolean().required(),
+  fullscreen: yup.boolean().required(),
+  hideCursor: yup.boolean().required(),
+  keepAwake: yup.boolean().required(),
 });

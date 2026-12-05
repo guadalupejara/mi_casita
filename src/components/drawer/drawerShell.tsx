@@ -4,8 +4,16 @@ import { useState } from "react";
 import { Drawer, Button } from "flowbite-react";
 import { PanelRightOpen, PanelRightClose } from 'lucide-react';
 import DisplaySettingsForm from "./DrawerForms/displaySettingsForm";
+import { DisplayFormValues } from '../../Types/types';
 
-function DrawerShell() {
+interface DrawerShellProps {
+  display: DisplayFormValues;
+  onPreview: (draft: DisplayFormValues | null) => void;
+  onSave: (values: DisplayFormValues) => void;
+  onPin?: (values: DisplayFormValues) => void; // leave out to hide the Pin feature
+}
+
+function DrawerShell({ display, onPreview, onSave, onPin }: DrawerShellProps){
   const [open, setOpen] = useState(true);
 
   return (
@@ -45,7 +53,12 @@ function DrawerShell() {
     }
   }}
 >
-     <DisplaySettingsForm/>
+     <DisplaySettingsForm
+       display={display}
+       onPreview={onPreview}
+       onSave={onSave}
+       onPin={onPin}
+     />
         </Drawer>
       )}
     </>

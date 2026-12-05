@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import SideNav from '../components/navbar/sideNavBar'
+import { useRouter } from 'next/router';
 import { UserProfile, Note } from '../Types/types';
 import DashHome from '../components/dashBoardViews/dashHome'
 import Settings from '../components/dashBoardViews/settings'
@@ -19,7 +19,12 @@ interface DashboardPageProps {
 const DashboardPage: React.FC<DashboardPageProps> = ({ userProfile, reloadUserProfile, notes, setNotes }) => {
   // In the future this URL will come from Firebase
   const [backgroundImageUrl, setBackgroundImageUrl] = useState<string | null>(null);
-  const [view, setView] = useState<'home' | 'settings' | 'stickyNotesBoard'>('home');
+    const router = useRouter();
+  // The side nav (rendered in _app) navigates with /dashboard?view=settings etc.
+  const view: 'home' | 'settings' | 'stickyNotesBoard' =
+    router.query.view === 'settings' || router.query.view === 'stickyNotesBoard'
+      ? router.query.view
+      : 'home';
 
   useEffect(() => {
     const fetchBackgroundImage = async () => {
@@ -52,11 +57,10 @@ const renderView = () => {
         backgroundColor: backgroundImageUrl ? undefined : '#111827',
       }}
     >
-      <TopNavBar />
+         <TopNavBar />
       <div className='w-[90%] max-w-6xl h-[80%]'>
-      <DarkTransparentCard>{renderView()}</DarkTransparentCard>
+      <DarkTransparentCard>{router.isReady ? renderView() : null}</DarkTransparentCard>
       </div>
-      <SideNav setView={setView} />
     </div>
   );
 };
