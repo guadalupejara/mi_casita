@@ -7,9 +7,8 @@ import { signOut } from 'firebase/auth';
 import { auth } from '../../lib/firebase';
 import { toast } from 'react-hot-toast'
 import { toastSuccessOptions } from "../../styles/toastStyle";
-import { SideNavProps } from '../../Types/types';
 
-const SideNav: React.FC<SideNavProps> = ({ setView }) => {
+const SideNav: React.FC = () => {
   const router = useRouter();
 
 const handleLogout = async () => {
@@ -29,7 +28,7 @@ const handleLogout = async () => {
       {/* Home Icon */}
       <div className="group relative">
         <button
-          onClick={() => setView('home')}
+          onClick={() => router.push('/dashboard')}
           className="text-white hover:text-zinc-400 transition-colors"
         >
           <Home size={24} />
@@ -39,10 +38,10 @@ const handleLogout = async () => {
         </span>
       </div>
 
-       {/* Sticky Note Icon */}
+             {/* Sticky Note Icon */}
       <div className="group relative">
         <button
-          onClick={() => setView('stickyNotesBoard')}
+          onClick={() => router.push('/dashboard?view=stickyNotesBoard')}
           className="text-white hover:text-zinc-400 transition-colors"
         >
           <StickyNote size={24} />
@@ -55,7 +54,7 @@ const handleLogout = async () => {
         {/* Settings Icon */}
       <div className="group relative">
         <button
-          onClick={() => setView('settings')}
+          onClick={() => router.push('/dashboard?view=settings')}
           className="text-white hover:text-zinc-400 transition-colors"
         >
           <Cog size={24} />

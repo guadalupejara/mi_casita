@@ -52,3 +52,68 @@ export const settingsValidationSchema = yup.object({
     return true;
   }
 );
+
+export const displaySettingsSchema = yup.object().shape({
+  name: yup
+    .string()
+    .required('Display name is required')
+    .min(2, 'Name must be at least 2 characters')
+    .max(50, 'Name must be under 50 characters'),
+
+  mode: yup
+    .string()
+    .oneOf(['standard', 'guest', 'kid'], 'Invalid mode')
+    .required('Mode is required'),
+
+  background: yup.object().shape({
+    type: yup
+      .string()
+      .oneOf(['color', 'image'], 'Invalid background type')
+      .required(),
+    value: yup
+      .string()
+      .required('Background value is required'),
+  }),
+
+  orientation: yup
+    .string()
+    .oneOf(['portrait', 'landscape'], 'Invalid orientation')
+    .required('Orientation is required'),
+
+  isActive: yup.boolean().required(),
+
+  sleepTimer: yup
+    .number()
+    .min(0)
+    .nullable()
+    .notRequired(),
+
+  pinLockEnabled: yup.boolean().required(),
+
+  pinCode: yup
+    .string()
+    .nullable()
+    .when('pinLockEnabled', {
+      is: true,
+      then: (schema) => schema
+        .required('PIN is required when PIN lock is enabled')
+        .length(4, 'PIN must be exactly 4 digits')
+        .matches(/^\d{4}$/, 'PIN must be 4 numbers'),
+    }),
+
+  widgets: yup.array(),
+  autoRefreshInterval: yup.mixed().nullable(),
+
+  // --- added for the window canvas ---
+  grid: yup.object().shape({
+    columns: yup.number().integer('Whole numbers only').min(2, 'Min 2').max(24, 'Max 24').required('Required'),
+    rows: yup.number().integer('Whole numbers only').min(2, 'Min 2').max(24, 'Max 24').required('Required'),
+    gap: yup.number().min(0, 'Min 0').max(32, 'Max 32').required('Required'),
+    snap: yup.boolean().required(),
+    showLines: yup.boolean().required(),
+  }),
+  locked: yup.boolean().required(),
+  fullscreen: yup.boolean().required(),
+  hideCursor: yup.boolean().required(),
+  keepAwake: yup.boolean().required(),
+});

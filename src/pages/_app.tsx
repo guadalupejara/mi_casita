@@ -11,6 +11,7 @@ import { Note, UserProfile } from '../Types/types';
 import { Atkinson_Hyperlegible, Parisienne } from 'next/font/google';
 import { getNotesForUser } from '../Services/stickyNote/noteService';
 import StickyNotesWidget from '../components/stickyNotesWidget/stickyNotesWidget';
+import SideNav from '../components/navbar/sideNavBar';
 
 const atkinson = Atkinson_Hyperlegible({ subsets: ['latin'], weight: '400', variable: '--font-atkinson' });
 const parisienne = Parisienne({ subsets: ['latin'], weight: '400', variable: '--font-parisienne' });
@@ -57,6 +58,7 @@ useEffect(() => {
     <>
     <main className={`${atkinson.variable} ${parisienne.variable} font-sans`}>
       {isPublicRoute && <Navbar />}
+      {!isPublicRoute && userProfile && <SideNav />}
       <Component
         {...pageProps}
         userProfile={userProfile}

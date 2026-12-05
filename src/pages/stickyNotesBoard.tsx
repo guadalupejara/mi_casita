@@ -142,30 +142,34 @@ const updateNotePosition = (id: number, x: number, y: number) => {
 
 
   const NoteMapper = () => {
-  return (notes ?? []).map(note => (
-    <Draggable
-  key={note.id}
-  nodeRef={noteRefs[note.id]}
-  defaultPosition={{ x: note.x, y: note.y }}
-  onStop={(e, data) => updateNotePosition(note.id, data.x, data.y)}
-  cancel="textarea, .no-drag, .color-swatch, .font"
->
-  <div ref={noteRefs[note.id]} className="absolute">
-    <StickyNotes
-      key={note.id}
-      id={note.id}
-      text={note.text}
-      color={note.color}
-      font={note.font}
-      onDelete={deleteNote}
-      onTextChange={updateNoteText}
-      onColorChange={updateNoteColor}
-      onFontChange={updateNoteFont}
-    />
-  </div>
-</Draggable>
-  ));
-};
+    return (
+      <>
+        {(notes ?? []).map(note => (
+          <Draggable
+            key={note.id}
+            nodeRef={noteRefs[note.id]}
+            defaultPosition={{ x: note.x, y: note.y }}
+            onStop={(e, data) => updateNotePosition(note.id, data.x, data.y)}
+            cancel="textarea, .no-drag, .color-swatch, .font"
+          >
+            <div ref={noteRefs[note.id]} className="absolute">
+              <StickyNotes
+                key={note.id}
+                id={note.id}
+                text={note.text}
+                color={note.color}
+                font={note.font}
+                onDelete={deleteNote}
+                onTextChange={updateNoteText}
+                onColorChange={updateNoteColor}
+                onFontChange={updateNoteFont}
+              />
+            </div>
+          </Draggable>
+        ))}
+      </>
+    );
+  };
 
   return (
     <div
