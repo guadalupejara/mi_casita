@@ -2,9 +2,20 @@
 
 import { useState } from "react";
 import { Drawer, Button } from "flowbite-react";
+<<<<<<< Updated upstream
 import {PanelRightOpen, PanelRightClose } from 'lucide-react';
+=======
+import { PanelRightOpen, PanelRightClose } from 'lucide-react';
+import DisplaySettingsForm from "./DrawerForms/displaySettingsForm";
+import { UserProfile } from '../../Types/types';
+>>>>>>> Stashed changes
 
-function DrawerShell() {
+interface DrawerShellProps {
+  userProfile: UserProfile;
+}
+
+function DrawerShell({ userProfile }: DrawerShellProps){
+  console.log( userProfile, "from drawer shell" );
   const [open, setOpen] = useState(true);
 
   return (
@@ -25,6 +36,7 @@ function DrawerShell() {
   </span>
 </div>
 
+<<<<<<< Updated upstream
  {open && (
   <Drawer
     open={open}
@@ -40,6 +52,29 @@ function DrawerShell() {
   </Drawer>
 )}
      
+=======
+      {open && (
+      <Drawer
+  open={open}
+  onClose={() => setOpen(false)}
+  position="right"
+  backdrop={false}
+  theme={{
+    root: {
+      base: "fixed z-40 overflow-y-auto bg-zinc-900/60 border-l shadow-lg top-30",
+      position: {
+        right: {
+          on: "right-0 top-0 h-screen w-80",
+          off: "right-0 top-0 h-screen w-80 translate-x-full"
+        }
+      }
+    }
+  }}
+>
+     <DisplaySettingsForm userProfile={userProfile} />
+        </Drawer>
+      )}
+>>>>>>> Stashed changes
     </>
   );
 }

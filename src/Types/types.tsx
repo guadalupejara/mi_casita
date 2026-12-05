@@ -77,4 +77,37 @@ export interface notesBoardProps {
   userProfile: UserProfile | null;
   notes: Note[];
   setNotes: React.Dispatch<React.SetStateAction<Note[]>>;
+<<<<<<< Updated upstream
+=======
+}
+
+export type Display = {
+  id: string;
+  name: string;
+  mode: 'standard' | 'guest' | 'kid';
+  background: {
+    type: 'color' | 'image';
+    value: string;
+  };
+  orientation: 'portrait' | 'landscape';
+  isActive: boolean;
+  sleepTimer: number | null;
+  pinLockEnabled: boolean;
+  pinCode: string | null;
+  widgets: [];
+  autoRefreshInterval: null;
+  createdAt: any;
+  updatedAt: any;
+  uid: string;
+};
+
+//commom components
+
+export interface ConfirmModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onConfirm: () => void;
+  title?: string;
+  message?: string;
+>>>>>>> Stashed changes
 }
