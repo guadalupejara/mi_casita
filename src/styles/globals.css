@@ -29,3 +29,83 @@
 .font-parisienne {
   font-family: var(--font-parisienne);
 }
+
+/* widget wheel */
+:root {
+  --wheel-size: 15rem;    /* was 20rem */
+  --wheel-hub: 5.5rem;    /* was 7.5rem */
+  --wheel-inset: 0.75rem; /* was 1.5rem */
+  --wheel-bg: rgb(0 0 0 / 0.8);
+  --wheel-hub-bg: #000;
+  --wheel-text: #fff;
+  --wheel-text-active: #18181b;
+  --wheel-hover: var(--them-color4-light);
+}
+
+.widget-wheel {
+  position: absolute;
+  left: var(--wheel-inset);
+  bottom: var(--wheel-inset);
+  width: var(--wheel-size);
+  height: var(--wheel-size);
+  z-index: 20;
+  pointer-events: none; /* only the buttons catch taps */
+}
+
+.widget-wheel button {
+  position: absolute;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  color: var(--wheel-text);
+}
+
+.wheel-item { background: var(--wheel-bg); }
+.wheel-slice { inset: 0; }
+
+.wheel-center {
+  top: 50%;
+  left: 50%;
+  width: var(--wheel-hub);
+  height: var(--wheel-hub);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+}
+
+.wheel-toggle { background: var(--wheel-hub-bg); }
+
+.wheel-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .wheel-item:hover { background: var(--wheel-hover); color: var(--wheel-text-active); }
+  .wheel-toggle:hover { color: var(--wheel-hover); }
+}
+
+.widget-wheel .wheel-item[aria-pressed="true"] {
+  background: var(--widget-color);
+  color: var(--wheel-text-active);
+}
+.widget-wheel .wheel-item[aria-pressed="true"]:hover { filter: brightness(0.85); }
+
+.widget-wheel button:focus-visible > * { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* widgets on the window */
+.window-widget { position: absolute; z-index: 10; }
+.window-widget-movable { cursor: move; touch-action: none; user-select: none; }
+
+/* smaller icons, and a lone button sits right in the corner */
+.wheel-center svg { width: 1.75rem; height: 1.75rem; }
+.wheel-label svg { width: 1.375rem; height: 1.375rem; }
+.widget-wheel:has(> .wheel-item.wheel-center) { width: var(--wheel-hub); height: var(--wheel-hub); }
