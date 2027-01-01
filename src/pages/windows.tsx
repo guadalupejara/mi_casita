@@ -5,7 +5,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Pin } from "lucide-react";
 import toast from "react-hot-toast";
 import PinInput from "../components/common/pinInput";
-import { Display, DisplayFormValues, UserProfile } from "../Types/types";
+import WidgetWheelContainer from "../components/widgetWheel/widgetWheelContainer";
+import WindowWidget from "../components/window/windowWidget";
+import StickyNotesBoard from "../components/stickyNotesWidget/stickyNotesWidget";
+import { cellsFor, fitToGrid, isFree } from "../lib/placement";
+import { Display, DisplayFormValues, UserProfile, Note, PlacedWidget, WidgetSize } from "../Types/types";
 import {
   DisplayServiceError,
   loadDisplay,
@@ -16,6 +20,7 @@ import { toastSuccessOptions } from "../styles/toastStyle";
 
 interface WindowsProps {
   userProfile: UserProfile | null;
+  notes: Note[];
 }
 
 const DrawerShell = dynamic(
@@ -36,7 +41,7 @@ type NavigatorWithWakeLock = Navigator & {
   wakeLock?: { request: (type: "screen") => Promise<WakeLockHandle> };
 };
 
-export default function Windows({ userProfile }: WindowsProps) {
+export default function Windows({ userProfile, notes }: WindowsProps) {
   const router = useRouter();
   const uid = userProfile?.uid;
 
@@ -45,6 +50,8 @@ export default function Windows({ userProfile }: WindowsProps) {
   const [draft, setDraft] = useState<DisplayFormValues | null>(null);
   const [pinPadOpen, setPinPadOpen] = useState(false);
   const [pinEntry, setPinEntry] = useState("");
+  // Widgets currently on the window. Front end only for now.
+  const [placedWidgets, setPlacedWidgets] = useState<PlacedWidget[]>([]);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // /windows?id=<displayId> opens a specific window. With no id, the user's
@@ -168,6 +175,17 @@ export default function Windows({ userProfile }: WindowsProps) {
       ? { backgroundImage: `url(${active.background.value})` }
       : { backgroundColor: active.background.value };
 
+  // A drop onto another widget is ignored, so it returns to where it was.
+  const moveWidget = (moved: PlacedWidget) => {
+    const spot = fitToGrid(moved, active.grid);
+    if (!isFree(spot, placedWidgets, active.grid)) return;
+    setPlacedWidgets((list) => list.map((widget) => (widget.id === spot.id ? spot : widget)));
+  };
+
+  // The widget as it would look at another size, kept on the grid.
+  const resized = (widget: PlacedWidget, size: WidgetSize) =>
+    fitToGrid({ ...widget, size, ...cellsFor(widget.id, size, active.grid) }, active.grid);
+
   return (
     <div
       // 100dvh keeps the layout correct while the browser's address bar shows or hides.
@@ -199,6 +217,28 @@ export default function Windows({ userProfile }: WindowsProps) {
               <div key={i} className="border border-white/30 rounded-sm" />
             ))}
           </div>
+        )}
+
+        {placedWidgets.map((widget) => (
+          <WindowWidget
+            key={widget.id}
+            widget={widget}
+            grid={active.grid}
+            movable={!locked}
+            onMove={moveWidget}
+            canResize={(size) => isFree(resized(widget, size), placedWidgets, active.grid)}
+            onResize={(size) => moveWidget(resized(widget, size))}
+          >
+            {widget.id === "stickyNotes" && <StickyNotesBoard notes={notes ?? []} />}
+          </WindowWidget>
+        ))}
+
+        {!locked && (
+          <WidgetWheelContainer
+            placed={placedWidgets}
+            grid={active.grid}
+            onChange={setPlacedWidgets}
+          />
         )}
       </div>
 

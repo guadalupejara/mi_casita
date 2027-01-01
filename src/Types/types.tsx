@@ -127,3 +127,48 @@ export interface ConfirmModalProps {
   title?: string;
   message?: string;
 }
+
+// widget wheel
+export type WidgetId = 'stickyNotes'; // add new ids here: 'calendar' | 'lists' ...
+
+export type WidgetDefinition = {
+  id: WidgetId;
+  label: string;
+  icon: React.ComponentType<{ size?: number }>;
+  color: string; // a design token from globals.css
+  sizes: Record<WidgetSize, { width: number; height: number }>; // share of the window, 0 to 1
+};
+
+export interface WidgetWheelProps {
+  items: WidgetDefinition[];
+  selectedIds: WidgetId[];
+  onToggle: (id: WidgetId) => void;
+}
+
+export type WidgetSize = 's' | 'm' | 'l';
+
+// Where a widget sits on the window grid, counted in cells from 0.
+export type PlacedWidget = {
+  id: WidgetId;
+  size: WidgetSize;
+  col: number;
+  row: number;
+  w: number;
+  h: number;
+};
+
+export interface WidgetWheelContainerProps {
+  placed: PlacedWidget[];
+  grid: GridSettings;
+  onChange: (placed: PlacedWidget[]) => void;
+}
+
+export interface WindowWidgetProps {
+  widget: PlacedWidget;
+  grid: GridSettings;
+  movable: boolean;
+  onMove: (spot: PlacedWidget) => void;
+  canResize: (size: WidgetSize) => boolean;
+  onResize: (size: WidgetSize) => void;
+  children: React.ReactNode;
+}

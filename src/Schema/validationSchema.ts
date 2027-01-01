@@ -1,4 +1,5 @@
 import * as yup from 'yup';
+import { widgetData } from '../Data/widgetData';
 
 export const registerFormSchema = yup.object().shape({
   firstName: yup.string().required('First name is required'),
@@ -117,3 +118,28 @@ export const displaySettingsSchema = yup.object().shape({
   hideCursor: yup.boolean().required(),
   keepAwake: yup.boolean().required(),
 });
+
+// widget wheel: known widgets, whole grid cells, and each widget only once
+const cell = yup.number().integer().min(0).required();
+const span = yup.number().integer().min(1).required();
+
+export const placedWidgetsSchema = yup
+  .array()
+  .of(
+    yup
+      .object({
+        id: yup.string().oneOf(widgetData.map((widget) => widget.id)).required(),
+        size: yup.string().oneOf(['s', 'm', 'l'] as const).required(),
+        col: cell,
+        row: cell,
+        w: span,
+        h: span,
+      })
+      .required(),
+  )
+  .required()
+  .test(
+    'unique-widgets',
+    'A widget can only be added once',
+    (list) => new Set(list.map((widget) => widget.id)).size === list.length,
+  );

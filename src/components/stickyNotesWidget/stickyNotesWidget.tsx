@@ -9,34 +9,46 @@ interface Props {
   notes: Note[];
 }
 function StickyNotesBoard({notes}: Props) {
-console.log("Here are the notes on the widget",notes)
-const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
   if (!notes || notes.length === 0) {
-    return <div>No notes available</div>;
+    return <div className="h-full w-full rounded bg-black/60 p-4 text-white">No notes available</div>;
   }
+  // Stays in range if notes are deleted while the last one is showing.
+  const index = Math.min(currentIndex, notes.length - 1);
 
-    const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % notes.length);
-  };
+  const handleNext = () => setCurrentIndex((index + 1) % notes.length);
+  const handlePrev = () => setCurrentIndex((index - 1 + notes.length) % notes.length);
 
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + notes.length) % notes.length);
-  };
-    return(
-        <>
-     <div className="sticky-notes-board fixed bottom-4 right-4 z-50">
-      <div className="bg-black/25 flex justify-between mt-2">
-        <button onClick={handlePrev} className="px-2 py-1 rounded">
-        <ChevronLeft/>
+  // Up to four notes, starting from the current one. Extras show only when wide.
+  const visible = Array.from(
+    { length: Math.min(4, notes.length) },
+    (_, i) => notes[(index + i) % notes.length],
+  );
+
+  return (
+    // Mobile first: base styles suit the small size, @sm and @xl react to the widget's own width.
+    <div className="sticky-notes-board @container flex h-full w-full flex-col">
+      <div className="flex justify-between bg-black/25">
+        <button onClick={handlePrev} aria-label="Previous note" className="rounded px-3 py-2">
+          <ChevronLeft />
         </button>
-        <button onClick={handleNext} className="px-2 py-1rounded">
-        <ChevronRight/>
+        <button onClick={handleNext} aria-label="Next note" className="rounded px-3 py-2">
+          <ChevronRight />
         </button>
-        
       </div>
-      <StickyNoteDisplay note={notes[currentIndex]} />
+      <div
+        className={`grid min-h-0 flex-1 auto-rows-fr gap-1 text-base @sm:text-xl @xl:text-base ${
+          visible.length > 1 ? "@xl:grid-cols-2" : ""
+        }`}
+      >
+        {visible.map((note, i) => (
+          <div key={i} className={`min-h-0 ${i > 0 ? "hidden @xl:block" : ""}`}>
+            <StickyNoteDisplay note={note} />
+          </div>
+        ))}
+      </div>
     </div>
-        </>
-    )
+  );
 }
-export default StickyNotesBoard
+
+export default StickyNotesBoard;

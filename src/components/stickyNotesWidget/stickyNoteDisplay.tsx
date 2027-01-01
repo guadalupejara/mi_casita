@@ -9,7 +9,7 @@ interface Props {
 
 function StickyNoteDisplay({ note }: Props) {
   return (
-    <div className="p-4 rounded shadow-lg w-64 h-32 overflow-auto cursor-move"
+    <div className="p-4 rounded shadow-lg w-full h-full overflow-auto"
     style={{ backgroundColor: note.color }}
     >
       <p>{note.text}</p>
